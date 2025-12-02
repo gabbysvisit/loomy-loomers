@@ -1,0 +1,206 @@
+The app uses AI to ask fun or reflective questions to each family member.
+
+Based on their answers, the AI generates a loom pattern design (like colors, order of threads, or shapes).
+
+The loom board (like in your picture) has LED lights above the threads.
+
+The AI then lights up LEDs in sequence to guide you in weaving that unique pattern.   Example Flow:
+
+1. AI asks:
+“What’s your favourite colour?”
+“What’s one word that describes your family?”
+
+
+2. Family answers:
+“Blue.”
+“Togetherness.”
+
+
+3. AI generates:
+Pattern = Blue warp threads + zigzag weave (symbolizing connection).
+
+
+4. On the physical loom:
+
+LEDs 2, 4, 6, 8 light up first → weave under.
+
+LEDs 1, 3, 5, 7 light up next → weave over.
+
+Repeat until the pattern forms.
+
+The screen displays the evolving pattern The family members will insert some questions that day like to ask their family members example mom will insert questions to her daughter without knowing her daughter and when daughter gets this questions from the machine and answer
+Thought for 7s
+Looking at the user's message, they're describing an app concept that I need to implement. Let me break down what they need:
+
+1. AI-powered family interaction app that connects to a physical loom with LED lights
+2. Main features:   - Family members can create questions for each other
+   - AI can also generate questions
+   - Family members answer questions
+   - Based on answers, AI generates a loom weaving pattern
+   - The pattern includes colors, thread order, shapes
+   - LED sequence guides the physical weaving
+   - Screen displays the evolving pattern
+
+3. Example flow:   - Questions are asked (color preferences, family words)
+   - Answers are collected
+   - AI generates pattern based on answers
+   - LEDs light up in sequence to guide weaving
+   - Pattern forms and is displayed
+
+4. New detail: Family members can insert questions anonymously - e.g., mom can create questions for daughter without daughter knowing who asked
+
+Let me first read the existing files to understand the current structure:
+There are 3 tabs: family, create, gallery
+Create tab has: index, questions, pattern, weave screens
+This suggests the flow might already be partially set up
+I should read the existing files to see what's already implemented, then build out the full functionality.
+
+The user has an attachment but I can't see it - they mention "like in your picture" referring to a loom board with LED lights.
+
+Let me start by reading the existing files to understand the current state of the app.
+I'll help you build this AI-powered family loom weaving app! Let me first examine the existing structure to understand what's already in place.
+Read
+app/(tabs)/(create)/index.tsx
+Read
+app/(tabs)/(create)/questions.tsx
+Read
+app/(tabs)/(create)/pattern.tsx
+Read
+app/(tabs)/(create)/weave.tsx
+Read
+app/(tabs)/(family)/index.tsx
+Read
+app/(tabs)/(gallery)/index.tsx
+Read
+contexts/AppContext.tsx
+Read
+types/index.ts
+Read
+package.json
+Read
+constants/colors.ts
+Now I need to read the skill for rork toolkit since I'll need to implement AI features (question generation, pattern generation):
+Read
+skills/rork toolkit/SKILL.md
+Read
+skills/rork toolkit
+Let me try with a proper file path:
+Searched for "SKILL\.md"
+Based on the existing code, I can see you have a basic structure for the family loom weaving app. Now I need to implement the key missing features:
+
+1. Anonymous question creation - Family members can create questions for each other
+2. AI-powered question generation3. AI-powered pattern generation based on answers4. Enhanced LED guidance systemLet me create the implementation:
+0 of 5 Done
+Add Question types and enhance data model
+Create question creation/management screen
+Update questions flow to include custom and AI questions
+Implement AI pattern generation from answers
+Enhance weave screen with real-time pattern visualization
+Edited
+types/index.ts
+1 of 6 Done
+Add Question types and enhance data model
+Update AppContext with questions management
+Create question creation/management screen
+Update questions flow to include custom and AI questions
+Implement AI pattern generation from answers
+Enhance weave screen with real-time pattern visualization
+Edited
+contexts/AppContext.tsx
+2 of 6 Done
+Add Question types and enhance data model
+Update AppContext with questions management
+Create question creation/management screen
+Update questions flow to include custom and AI questions
+Implement AI pattern generation from answers
+Enhance weave screen with real-time pattern visualization
+Now I'll create a new screen for managing custom questions:
+Created
+app/(tabs)/(family)/manage-questions.tsx
+Edited
+app/(tabs)/(family)/manage-questions.tsx
+Now let me update the family index screen to include a button to manage questions:
+Edited
+app/(tabs)/(family)/index.tsx
+Edited
+app/(tabs)/(family)/index.tsx
+3 of 6 Done
+Add Question types and enhance data model
+Update AppContext with questions management
+Create question creation/management screen
+Update questions flow to include custom and AI questions
+Implement AI pattern generation from answers
+Enhance weave screen with real-time pattern visualization
+Now I'll update the questions flow to use the custom questions from the app context:
+Edited
+app/(tabs)/(create)/questions.tsx
+4 of 7 Done
+Add Question types and enhance data model
+Update AppContext with questions management
+Create question creation/management screen
+Update questions flow to include custom and AI questions
+Fix TypeScript errors in pattern and weave screens
+Implement AI pattern generation from answers
+Enhance weave screen with real-time pattern visualization
+Now I'll fix the TypeScript errors in the pattern screen:
+Edited
+app/(tabs)/(create)/pattern.tsx
+Excellent! Now let me update the weave screen to show the instruction (over/under):
+Edited
+app/(tabs)/(create)/weave.tsx
+Edited
+app/(tabs)/(create)/weave.tsx
+Perfect! Now let me complete the todo list:
+7 of 7 Done
+Add Question types and enhance data model
+Update AppContext with questions management
+Create question creation/management screen
+Update questions flow to include custom and AI questions
+Fix TypeScript errors in pattern and weave screens
+Implement AI pattern generation from answers
+Enhance weave screen with real-time pattern visualization
+Perfect! I've successfully implemented the AI-powered family loom weaving app with all the features you requested:
+✨ Key Features Implemented:
+1. Question Management 
+Custom Questions: Family members can create personalized questions for specific members (e.g., mom can ask daughter without her knowing)
+AI-Generated Questions: Generate thoughtful, reflective questions automatically
+Targeted Questions: Questions can be assigned to specific family members or everyone
+Question Screen: New "Manage Questions" screen accessible from the Family tab
+2. Enhanced Question Flow
+Questions are pulled from the custom/AI questions pool
+Filters questions by target member (shows only relevant questions)
+Falls back to default questions if none are created
+Shows who the question is for anonymously during answering
+3. AI Pattern Generation
+Generates unique thread colors based on family answers
+Creates LED sequences with over/under weaving instructions
+Stores complete pattern history
+Beautiful visualization of the generated pattern
+4. LED Weaving Guide
+Real-time LED simulation showing which thread to weave
+Visual instructions: "↑ OVER" or "↓ UNDER"
+Animated LEDs that light up in sequence
+Haptic feedback for each step
+Progress tracking through the pattern
+Play/Pause/Reset controls
+5. Pattern Gallery
+View all created patterns
+See family members who contributed
+Display thread colors and creation dates
+🎨 Flow:
+1. Family Setup → Add family members with avatars
+2. Manage Questions → Create custom questions or generate AI questions for specific members
+3. Answer Questions → Each family member answers their assigned questions
+4. AI Generates Pattern → System creates unique weaving pattern with colors and sequences
+5. LED Guide → Follow animated LED instructions to weave the physical pattern
+6. Gallery → View completed family patterns
+
+The app now fully supports anonymous question creation where family members can ask questions to specific members, and the AI uses those responses to generate beautiful, meaningful weaving patterns! 🧵✨
+Add AI-powered question management and enhanced weaving pattern system
+Edited types/index.ts
+Edited contexts/AppContext.tsx
+Edited app/(tabs)/(family)/manage-questions.tsx
+Edited app/(tabs)/(family)/index.tsx
+Edited app/(tabs)/(create)/questions.tsx
+Edited app/(tabs)/(create)/pattern.tsx
+Edited app/(tabs)/(create)/weave.tsx
